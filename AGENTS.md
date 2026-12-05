@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Colours, fonts, glows and animations are tokens/utilities in `src/styles.css`; components use them, never hard-coded colours. Why: one place controls the dark and light themes.
+- Dark is the default theme (`dark` class on `<html>`); `src/hooks/use-theme.ts` is the only place that switches it. Why: the brand is dark-first.
+- Service and catalogue content lives in `src/data/`; pages read from it. Why: sample entries can be swapped for real data in one place.
+- Public pages wrap their content in `SiteLayout`; dashboard pages are children of `src/routes/dashboard.tsx`. Why: one header/footer and one sidebar.
+- Purchase actions go through `usePurchase` in `src/components/dashboard/parts.tsx`. Why: a single point to wire real payments, and no page fakes a success.
