@@ -14,7 +14,7 @@ import { btn, field, formatNaira } from "@/lib/ui-kit";
 
 type Search = { country?: string; service?: string };
 
-export const Route = createFileRoute("/dashboard/virtual-sms")({
+export const Route = createFileRoute("/_authenticated/dashboard/virtual-sms")({
   validateSearch: (search: Record<string, unknown>): Search => ({
     ...(typeof search["country"] === "string" && search["country"] ? { country: search["country"] } : {}),
     ...(typeof search["service"] === "string" && search["service"] ? { service: search["service"] } : {}),

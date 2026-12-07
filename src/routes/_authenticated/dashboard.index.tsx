@@ -1,21 +1,27 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BadgeCheck, Layers, Receipt, ShoppingBag } from "lucide-react";
 import { services } from "@/data/services";
+import { useAccount } from "@/hooks/use-account";
 import { btn } from "@/lib/ui-kit";
 
-export const Route = createFileRoute("/dashboard/")({
+export const Route = createFileRoute("/_authenticated/dashboard/")({
   component: Overview,
 });
 
-// No customer data is connected yet, so nothing here shows a number.
-const stats = [
-  { icon: Layers, label: "Active Services", value: "—", note: "No active services yet" },
-  { icon: ShoppingBag, label: "Total Purchases", value: "—", note: "No purchases yet" },
-  { icon: Receipt, label: "Recent Transactions", value: "—", note: "No transactions yet" },
-  { icon: BadgeCheck, label: "Account Status", value: "Guest", note: "Sign in to see your account" },
-];
-
 function Overview() {
+  const { user, firstName } = useAccount();
+  // Purchases and payments are not connected yet, so those cards show no numbers rather than invented ones.
+  const stats = [
+    { icon: Layers, label: "Active Services", value: "—", note: "No active services yet" },
+    { icon: ShoppingBag, label: "Total Purchases", value: "—", note: "No purchases yet" },
+    { icon: Receipt, label: "Recent Transactions", value: "—", note: "No transactions yet" },
+    {
+      icon: BadgeCheck,
+      label: "Account Status",
+      value: user.confirmed ? "Verified" : "Unverified",
+      note: user.email,
+    },
+  ];
   return (
     <div className="space-y-6">
       <section className="relative overflow-hidden rounded-2xl border border-primary/25 bg-card p-6 shadow-glow sm:p-8">
@@ -23,7 +29,7 @@ function Overview() {
         <div className="bg-grid absolute inset-0" />
         <div className="relative">
           <p className="text-xs font-semibold tracking-[0.2em] text-brand">THINK DIGITAL. GO BEYOND.</p>
-          <h2 className="mt-3 text-3xl font-extrabold text-foreground sm:text-4xl">Welcome back.</h2>
+          <h2 className="mt-3 text-3xl font-extrabold text-foreground sm:text-4xl">{firstName ? `Welcome back, ${firstName}.` : "Welcome back."}</h2>
           <p className="mt-2 text-muted-foreground">Your digital access workspace is ready.</p>
           <Link to="/dashboard/vpn" className={btn("primary", "md", "mt-6")}>
             Explore services
@@ -36,7 +42,7 @@ function Overview() {
         {stats.map(({ icon: Icon, label, value, note }, i) => (
           <li
             key={label}
-            className="animate-rise rounded-xl border border-border bg-card p-4 sm:p-5"
+            className="animate-rise min-w-0 rounded-xl border border-border bg-card p-4 sm:p-5"
             style={{ animationDelay: `${i * 60}ms` }}
           >
             <div className="flex items-center justify-between gap-2 text-muted-foreground">
@@ -44,7 +50,7 @@ function Overview() {
               <Icon className="size-4 shrink-0 text-brand" />
             </div>
             <p className="mt-3 font-display text-2xl font-extrabold text-foreground">{value}</p>
-            <p className="mt-1 text-xs text-subtle">{note}</p>
+            <p className="mt-1 truncate text-xs text-subtle">{note}</p>
           </li>
         ))}
       </ul>

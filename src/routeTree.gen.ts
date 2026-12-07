@@ -10,29 +10,34 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as DigitalLibraryRouteImport } from './routes/digital-library'
 import { Route as DigitalToolsRouteImport } from './routes/digital-tools'
-import { Route as GetStartedRouteImport } from './routes/get-started'
 import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as VirtualSmsRouteImport } from './routes/virtual-sms'
 import { Route as VpnRouteImport } from './routes/vpn'
-import { Route as DashboardIndexRouteImport } from './routes/dashboard.index'
-import { Route as DashboardLibraryRouteImport } from './routes/dashboard.library'
-import { Route as DashboardPurchasesRouteImport } from './routes/dashboard.purchases'
-import { Route as DashboardSettingsRouteImport } from './routes/dashboard.settings'
-import { Route as DashboardSupportRouteImport } from './routes/dashboard.support'
-import { Route as DashboardToolsRouteImport } from './routes/dashboard.tools'
-import { Route as DashboardTransactionsRouteImport } from './routes/dashboard.transactions'
-import { Route as DashboardVirtualSmsRouteImport } from './routes/dashboard.virtual-sms'
-import { Route as DashboardVpnRouteImport } from './routes/dashboard.vpn'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedDashboardIndexRouteImport } from './routes/_authenticated/dashboard.index'
+import { Route as AuthenticatedDashboardLibraryRouteImport } from './routes/_authenticated/dashboard.library'
+import { Route as AuthenticatedDashboardPurchasesRouteImport } from './routes/_authenticated/dashboard.purchases'
+import { Route as AuthenticatedDashboardSettingsRouteImport } from './routes/_authenticated/dashboard.settings'
+import { Route as AuthenticatedDashboardSupportRouteImport } from './routes/_authenticated/dashboard.support'
+import { Route as AuthenticatedDashboardToolsRouteImport } from './routes/_authenticated/dashboard.tools'
+import { Route as AuthenticatedDashboardTransactionsRouteImport } from './routes/_authenticated/dashboard.transactions'
+import { Route as AuthenticatedDashboardVirtualSmsRouteImport } from './routes/_authenticated/dashboard.virtual-sms'
+import { Route as AuthenticatedDashboardVpnRouteImport } from './routes/_authenticated/dashboard.vpn'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -40,9 +45,9 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DigitalLibraryRoute = DigitalLibraryRouteImport.update({
@@ -55,19 +60,14 @@ const DigitalToolsRoute = DigitalToolsRouteImport.update({
   path: '/digital-tools',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GetStartedRoute = GetStartedRouteImport.update({
-  id: '/get-started',
-  path: '/get-started',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SignInRoute = SignInRouteImport.update({
-  id: '/sign-in',
-  path: '/sign-in',
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -85,132 +85,147 @@ const VpnRoute = VpnRouteImport.update({
   path: '/vpn',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DashboardIndexRoute = DashboardIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => DashboardRoute,
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const DashboardLibraryRoute = DashboardLibraryRouteImport.update({
-  id: '/library',
-  path: '/library',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardPurchasesRoute = DashboardPurchasesRouteImport.update({
-  id: '/purchases',
-  path: '/purchases',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardSettingsRoute = DashboardSettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardSupportRoute = DashboardSupportRouteImport.update({
-  id: '/support',
-  path: '/support',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardToolsRoute = DashboardToolsRouteImport.update({
-  id: '/tools',
-  path: '/tools',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardTransactionsRoute = DashboardTransactionsRouteImport.update({
-  id: '/transactions',
-  path: '/transactions',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardVirtualSmsRoute = DashboardVirtualSmsRouteImport.update({
-  id: '/virtual-sms',
-  path: '/virtual-sms',
-  getParentRoute: () => DashboardRoute,
-} as any)
-const DashboardVpnRoute = DashboardVpnRouteImport.update({
-  id: '/vpn',
-  path: '/vpn',
-  getParentRoute: () => DashboardRoute,
-} as any)
+const AuthenticatedDashboardIndexRoute =
+  AuthenticatedDashboardIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardLibraryRoute =
+  AuthenticatedDashboardLibraryRouteImport.update({
+    id: '/library',
+    path: '/library',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardPurchasesRoute =
+  AuthenticatedDashboardPurchasesRouteImport.update({
+    id: '/purchases',
+    path: '/purchases',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardSettingsRoute =
+  AuthenticatedDashboardSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardSupportRoute =
+  AuthenticatedDashboardSupportRouteImport.update({
+    id: '/support',
+    path: '/support',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardToolsRoute =
+  AuthenticatedDashboardToolsRouteImport.update({
+    id: '/tools',
+    path: '/tools',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardTransactionsRoute =
+  AuthenticatedDashboardTransactionsRouteImport.update({
+    id: '/transactions',
+    path: '/transactions',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardVirtualSmsRoute =
+  AuthenticatedDashboardVirtualSmsRouteImport.update({
+    id: '/virtual-sms',
+    path: '/virtual-sms',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
+const AuthenticatedDashboardVpnRoute =
+  AuthenticatedDashboardVpnRouteImport.update({
+    id: '/vpn',
+    path: '/vpn',
+    getParentRoute: () => AuthenticatedDashboardRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/dashboard': typeof DashboardRouteWithChildren
+  '/auth': typeof AuthRoute
   '/digital-library': typeof DigitalLibraryRoute
   '/digital-tools': typeof DigitalToolsRoute
-  '/get-started': typeof GetStartedRoute
   '/privacy': typeof PrivacyRoute
-  '/sign-in': typeof SignInRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/terms': typeof TermsRoute
   '/virtual-sms': typeof VirtualSmsRoute
   '/vpn': typeof VpnRoute
-  '/dashboard/library': typeof DashboardLibraryRoute
-  '/dashboard/purchases': typeof DashboardPurchasesRoute
-  '/dashboard/settings': typeof DashboardSettingsRoute
-  '/dashboard/support': typeof DashboardSupportRoute
-  '/dashboard/tools': typeof DashboardToolsRoute
-  '/dashboard/transactions': typeof DashboardTransactionsRoute
-  '/dashboard/virtual-sms': typeof DashboardVirtualSmsRoute
-  '/dashboard/vpn': typeof DashboardVpnRoute
-  '/dashboard/': typeof DashboardIndexRoute
+  '/dashboard': typeof AuthenticatedDashboardRouteWithChildren
+  '/dashboard/library': typeof AuthenticatedDashboardLibraryRoute
+  '/dashboard/purchases': typeof AuthenticatedDashboardPurchasesRoute
+  '/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
+  '/dashboard/support': typeof AuthenticatedDashboardSupportRoute
+  '/dashboard/tools': typeof AuthenticatedDashboardToolsRoute
+  '/dashboard/transactions': typeof AuthenticatedDashboardTransactionsRoute
+  '/dashboard/virtual-sms': typeof AuthenticatedDashboardVirtualSmsRoute
+  '/dashboard/vpn': typeof AuthenticatedDashboardVpnRoute
+  '/dashboard/': typeof AuthenticatedDashboardIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/auth': typeof AuthRoute
   '/digital-library': typeof DigitalLibraryRoute
   '/digital-tools': typeof DigitalToolsRoute
-  '/get-started': typeof GetStartedRoute
   '/privacy': typeof PrivacyRoute
-  '/sign-in': typeof SignInRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/terms': typeof TermsRoute
   '/virtual-sms': typeof VirtualSmsRoute
   '/vpn': typeof VpnRoute
-  '/dashboard/library': typeof DashboardLibraryRoute
-  '/dashboard/purchases': typeof DashboardPurchasesRoute
-  '/dashboard/settings': typeof DashboardSettingsRoute
-  '/dashboard/support': typeof DashboardSupportRoute
-  '/dashboard/tools': typeof DashboardToolsRoute
-  '/dashboard/transactions': typeof DashboardTransactionsRoute
-  '/dashboard/virtual-sms': typeof DashboardVirtualSmsRoute
-  '/dashboard/vpn': typeof DashboardVpnRoute
-  '/dashboard': typeof DashboardIndexRoute
+  '/dashboard/library': typeof AuthenticatedDashboardLibraryRoute
+  '/dashboard/purchases': typeof AuthenticatedDashboardPurchasesRoute
+  '/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
+  '/dashboard/support': typeof AuthenticatedDashboardSupportRoute
+  '/dashboard/tools': typeof AuthenticatedDashboardToolsRoute
+  '/dashboard/transactions': typeof AuthenticatedDashboardTransactionsRoute
+  '/dashboard/virtual-sms': typeof AuthenticatedDashboardVirtualSmsRoute
+  '/dashboard/vpn': typeof AuthenticatedDashboardVpnRoute
+  '/dashboard': typeof AuthenticatedDashboardIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
-  '/dashboard': typeof DashboardRouteWithChildren
+  '/auth': typeof AuthRoute
   '/digital-library': typeof DigitalLibraryRoute
   '/digital-tools': typeof DigitalToolsRoute
-  '/get-started': typeof GetStartedRoute
   '/privacy': typeof PrivacyRoute
-  '/sign-in': typeof SignInRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/terms': typeof TermsRoute
   '/virtual-sms': typeof VirtualSmsRoute
   '/vpn': typeof VpnRoute
-  '/dashboard/library': typeof DashboardLibraryRoute
-  '/dashboard/purchases': typeof DashboardPurchasesRoute
-  '/dashboard/settings': typeof DashboardSettingsRoute
-  '/dashboard/support': typeof DashboardSupportRoute
-  '/dashboard/tools': typeof DashboardToolsRoute
-  '/dashboard/transactions': typeof DashboardTransactionsRoute
-  '/dashboard/virtual-sms': typeof DashboardVirtualSmsRoute
-  '/dashboard/vpn': typeof DashboardVpnRoute
-  '/dashboard/': typeof DashboardIndexRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRouteWithChildren
+  '/_authenticated/dashboard/library': typeof AuthenticatedDashboardLibraryRoute
+  '/_authenticated/dashboard/purchases': typeof AuthenticatedDashboardPurchasesRoute
+  '/_authenticated/dashboard/settings': typeof AuthenticatedDashboardSettingsRoute
+  '/_authenticated/dashboard/support': typeof AuthenticatedDashboardSupportRoute
+  '/_authenticated/dashboard/tools': typeof AuthenticatedDashboardToolsRoute
+  '/_authenticated/dashboard/transactions': typeof AuthenticatedDashboardTransactionsRoute
+  '/_authenticated/dashboard/virtual-sms': typeof AuthenticatedDashboardVirtualSmsRoute
+  '/_authenticated/dashboard/vpn': typeof AuthenticatedDashboardVpnRoute
+  '/_authenticated/dashboard/': typeof AuthenticatedDashboardIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
-    | '/dashboard'
+    | '/auth'
     | '/digital-library'
     | '/digital-tools'
-    | '/get-started'
     | '/privacy'
-    | '/sign-in'
+    | '/reset-password'
     | '/terms'
     | '/virtual-sms'
     | '/vpn'
+    | '/dashboard'
     | '/dashboard/library'
     | '/dashboard/purchases'
     | '/dashboard/settings'
@@ -224,11 +239,11 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/auth'
     | '/digital-library'
     | '/digital-tools'
-    | '/get-started'
     | '/privacy'
-    | '/sign-in'
+    | '/reset-password'
     | '/terms'
     | '/virtual-sms'
     | '/vpn'
@@ -244,36 +259,37 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/about'
-    | '/dashboard'
+    | '/auth'
     | '/digital-library'
     | '/digital-tools'
-    | '/get-started'
     | '/privacy'
-    | '/sign-in'
+    | '/reset-password'
     | '/terms'
     | '/virtual-sms'
     | '/vpn'
-    | '/dashboard/library'
-    | '/dashboard/purchases'
-    | '/dashboard/settings'
-    | '/dashboard/support'
-    | '/dashboard/tools'
-    | '/dashboard/transactions'
-    | '/dashboard/virtual-sms'
-    | '/dashboard/vpn'
-    | '/dashboard/'
+    | '/_authenticated/dashboard'
+    | '/_authenticated/dashboard/library'
+    | '/_authenticated/dashboard/purchases'
+    | '/_authenticated/dashboard/settings'
+    | '/_authenticated/dashboard/support'
+    | '/_authenticated/dashboard/tools'
+    | '/_authenticated/dashboard/transactions'
+    | '/_authenticated/dashboard/virtual-sms'
+    | '/_authenticated/dashboard/vpn'
+    | '/_authenticated/dashboard/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
-  DashboardRoute: typeof DashboardRouteWithChildren
+  AuthRoute: typeof AuthRoute
   DigitalLibraryRoute: typeof DigitalLibraryRoute
   DigitalToolsRoute: typeof DigitalToolsRoute
-  GetStartedRoute: typeof GetStartedRoute
   PrivacyRoute: typeof PrivacyRoute
-  SignInRoute: typeof SignInRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   TermsRoute: typeof TermsRoute
   VirtualSmsRoute: typeof VirtualSmsRoute
   VpnRoute: typeof VpnRoute
@@ -288,6 +304,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -295,11 +318,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/digital-library': {
@@ -316,13 +339,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DigitalToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/get-started': {
-      id: '/get-started'
-      path: '/get-started'
-      fullPath: '/get-started'
-      preLoaderRoute: typeof GetStartedRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
@@ -330,11 +346,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sign-in': {
-      id: '/sign-in'
-      path: '/sign-in'
-      fullPath: '/sign-in'
-      preLoaderRoute: typeof SignInRouteImport
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -358,109 +374,131 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VpnRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dashboard/': {
-      id: '/dashboard/'
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dashboard/': {
+      id: '/_authenticated/dashboard/'
       path: '/'
       fullPath: '/dashboard/'
-      preLoaderRoute: typeof DashboardIndexRouteImport
-      parentRoute: typeof DashboardRoute
+      preLoaderRoute: typeof AuthenticatedDashboardIndexRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
     }
-    '/dashboard/library': {
-      id: '/dashboard/library'
+    '/_authenticated/dashboard/library': {
+      id: '/_authenticated/dashboard/library'
       path: '/library'
       fullPath: '/dashboard/library'
-      preLoaderRoute: typeof DashboardLibraryRouteImport
-      parentRoute: typeof DashboardRoute
+      preLoaderRoute: typeof AuthenticatedDashboardLibraryRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
     }
-    '/dashboard/purchases': {
-      id: '/dashboard/purchases'
+    '/_authenticated/dashboard/purchases': {
+      id: '/_authenticated/dashboard/purchases'
       path: '/purchases'
       fullPath: '/dashboard/purchases'
-      preLoaderRoute: typeof DashboardPurchasesRouteImport
-      parentRoute: typeof DashboardRoute
+      preLoaderRoute: typeof AuthenticatedDashboardPurchasesRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
     }
-    '/dashboard/settings': {
-      id: '/dashboard/settings'
+    '/_authenticated/dashboard/settings': {
+      id: '/_authenticated/dashboard/settings'
       path: '/settings'
       fullPath: '/dashboard/settings'
-      preLoaderRoute: typeof DashboardSettingsRouteImport
-      parentRoute: typeof DashboardRoute
+      preLoaderRoute: typeof AuthenticatedDashboardSettingsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
     }
-    '/dashboard/support': {
-      id: '/dashboard/support'
+    '/_authenticated/dashboard/support': {
+      id: '/_authenticated/dashboard/support'
       path: '/support'
       fullPath: '/dashboard/support'
-      preLoaderRoute: typeof DashboardSupportRouteImport
-      parentRoute: typeof DashboardRoute
+      preLoaderRoute: typeof AuthenticatedDashboardSupportRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
     }
-    '/dashboard/tools': {
-      id: '/dashboard/tools'
+    '/_authenticated/dashboard/tools': {
+      id: '/_authenticated/dashboard/tools'
       path: '/tools'
       fullPath: '/dashboard/tools'
-      preLoaderRoute: typeof DashboardToolsRouteImport
-      parentRoute: typeof DashboardRoute
+      preLoaderRoute: typeof AuthenticatedDashboardToolsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
     }
-    '/dashboard/transactions': {
-      id: '/dashboard/transactions'
+    '/_authenticated/dashboard/transactions': {
+      id: '/_authenticated/dashboard/transactions'
       path: '/transactions'
       fullPath: '/dashboard/transactions'
-      preLoaderRoute: typeof DashboardTransactionsRouteImport
-      parentRoute: typeof DashboardRoute
+      preLoaderRoute: typeof AuthenticatedDashboardTransactionsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
     }
-    '/dashboard/virtual-sms': {
-      id: '/dashboard/virtual-sms'
+    '/_authenticated/dashboard/virtual-sms': {
+      id: '/_authenticated/dashboard/virtual-sms'
       path: '/virtual-sms'
       fullPath: '/dashboard/virtual-sms'
-      preLoaderRoute: typeof DashboardVirtualSmsRouteImport
-      parentRoute: typeof DashboardRoute
+      preLoaderRoute: typeof AuthenticatedDashboardVirtualSmsRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
     }
-    '/dashboard/vpn': {
-      id: '/dashboard/vpn'
+    '/_authenticated/dashboard/vpn': {
+      id: '/_authenticated/dashboard/vpn'
       path: '/vpn'
       fullPath: '/dashboard/vpn'
-      preLoaderRoute: typeof DashboardVpnRouteImport
-      parentRoute: typeof DashboardRoute
+      preLoaderRoute: typeof AuthenticatedDashboardVpnRouteImport
+      parentRoute: typeof AuthenticatedDashboardRoute
     }
   }
 }
 
-interface DashboardRouteChildren {
-  DashboardLibraryRoute: typeof DashboardLibraryRoute
-  DashboardPurchasesRoute: typeof DashboardPurchasesRoute
-  DashboardSettingsRoute: typeof DashboardSettingsRoute
-  DashboardSupportRoute: typeof DashboardSupportRoute
-  DashboardToolsRoute: typeof DashboardToolsRoute
-  DashboardTransactionsRoute: typeof DashboardTransactionsRoute
-  DashboardVirtualSmsRoute: typeof DashboardVirtualSmsRoute
-  DashboardVpnRoute: typeof DashboardVpnRoute
-  DashboardIndexRoute: typeof DashboardIndexRoute
+interface AuthenticatedDashboardRouteChildren {
+  AuthenticatedDashboardLibraryRoute: typeof AuthenticatedDashboardLibraryRoute
+  AuthenticatedDashboardPurchasesRoute: typeof AuthenticatedDashboardPurchasesRoute
+  AuthenticatedDashboardSettingsRoute: typeof AuthenticatedDashboardSettingsRoute
+  AuthenticatedDashboardSupportRoute: typeof AuthenticatedDashboardSupportRoute
+  AuthenticatedDashboardToolsRoute: typeof AuthenticatedDashboardToolsRoute
+  AuthenticatedDashboardTransactionsRoute: typeof AuthenticatedDashboardTransactionsRoute
+  AuthenticatedDashboardVirtualSmsRoute: typeof AuthenticatedDashboardVirtualSmsRoute
+  AuthenticatedDashboardVpnRoute: typeof AuthenticatedDashboardVpnRoute
+  AuthenticatedDashboardIndexRoute: typeof AuthenticatedDashboardIndexRoute
 }
 
-const DashboardRouteChildren: DashboardRouteChildren = {
-  DashboardLibraryRoute: DashboardLibraryRoute,
-  DashboardPurchasesRoute: DashboardPurchasesRoute,
-  DashboardSettingsRoute: DashboardSettingsRoute,
-  DashboardSupportRoute: DashboardSupportRoute,
-  DashboardToolsRoute: DashboardToolsRoute,
-  DashboardTransactionsRoute: DashboardTransactionsRoute,
-  DashboardVirtualSmsRoute: DashboardVirtualSmsRoute,
-  DashboardVpnRoute: DashboardVpnRoute,
-  DashboardIndexRoute: DashboardIndexRoute,
+const AuthenticatedDashboardRouteChildren: AuthenticatedDashboardRouteChildren =
+  {
+    AuthenticatedDashboardLibraryRoute: AuthenticatedDashboardLibraryRoute,
+    AuthenticatedDashboardPurchasesRoute: AuthenticatedDashboardPurchasesRoute,
+    AuthenticatedDashboardSettingsRoute: AuthenticatedDashboardSettingsRoute,
+    AuthenticatedDashboardSupportRoute: AuthenticatedDashboardSupportRoute,
+    AuthenticatedDashboardToolsRoute: AuthenticatedDashboardToolsRoute,
+    AuthenticatedDashboardTransactionsRoute:
+      AuthenticatedDashboardTransactionsRoute,
+    AuthenticatedDashboardVirtualSmsRoute:
+      AuthenticatedDashboardVirtualSmsRoute,
+    AuthenticatedDashboardVpnRoute: AuthenticatedDashboardVpnRoute,
+    AuthenticatedDashboardIndexRoute: AuthenticatedDashboardIndexRoute,
+  }
+
+const AuthenticatedDashboardRouteWithChildren =
+  AuthenticatedDashboardRoute._addFileChildren(
+    AuthenticatedDashboardRouteChildren,
+  )
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRouteWithChildren
 }
 
-const DashboardRouteWithChildren = DashboardRoute._addFileChildren(
-  DashboardRouteChildren,
-)
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
-  DashboardRoute: DashboardRouteWithChildren,
+  AuthRoute: AuthRoute,
   DigitalLibraryRoute: DigitalLibraryRoute,
   DigitalToolsRoute: DigitalToolsRoute,
-  GetStartedRoute: GetStartedRoute,
   PrivacyRoute: PrivacyRoute,
-  SignInRoute: SignInRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   TermsRoute: TermsRoute,
   VirtualSmsRoute: VirtualSmsRoute,
   VpnRoute: VpnRoute,

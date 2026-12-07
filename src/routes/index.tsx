@@ -19,11 +19,26 @@ import { cn } from "@/lib/utils";
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  head: () =>
-    seo(
+  head: () => ({
+    ...seo(
       "EspritAccess — Your Digital World. Without Limits.",
       "Access secure VPN connections, virtual numbers, digital resources and essential online tools from one platform, paid for in Naira.",
     ),
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "EspritAccess",
+          url: "https://espritaccess.com.ng",
+          slogan: "Think Digital. Go Beyond.",
+          email: "Espritaccess360@gmail.com",
+          areaServed: "NG",
+        }),
+      },
+    ],
+  }),
   component: Index,
 });
 
@@ -68,7 +83,7 @@ function Index() {
               one convenient platform.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/get-started" className={btn("primary", "lg")}>
+              <Link to="/auth" search={{ mode: "signup" }} className={btn("primary", "lg")}>
                 Get Started
                 <ArrowRight className="size-4" />
               </Link>

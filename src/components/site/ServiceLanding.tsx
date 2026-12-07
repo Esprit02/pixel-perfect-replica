@@ -19,7 +19,7 @@ export function ServiceLanding({ service, children }: { service: Service; childr
             <h1 className="mt-4 text-4xl font-extrabold text-foreground sm:text-5xl">{service.name}</h1>
             <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">{service.description}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/get-started" className={btn("primary", "lg")}>
+              <Link to="/auth" search={{ mode: "signup" }} className={btn("primary", "lg")}>
                 Get Started
                 <ArrowRight className="size-4" />
               </Link>

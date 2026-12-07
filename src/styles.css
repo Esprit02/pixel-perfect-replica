@@ -111,6 +111,10 @@
   --input: oklch(0.183 0.031 263.4 / 16%);
   --ring: oklch(0.6 0.17 155);
   --grid-line: oklch(0.183 0.031 263.4 / 5%);
+  /* Google sign-in button, light theme (Google branding rules) */
+  --google-bg: #ffffff;
+  --google-border: #747775;
+  --google-text: #1f1f1f;
   --shadow-color: oklch(0.183 0.031 263.4 / 25%);
   --chart-1: var(--primary);
   --chart-2: var(--ember);
@@ -155,6 +159,9 @@
   --input: oklch(1 0 0 / 14%);
   --ring: oklch(0.851 0.215 154);
   --grid-line: oklch(1 0 0 / 4%);
+  --google-bg: #131314;
+  --google-border: #8e918f;
+  --google-text: #e3e3e3;
   --shadow-color: oklch(0 0 0 / 70%);
 }
 
@@ -230,6 +237,65 @@
   }
   to {
     transform: none;
+  }
+}
+
+@keyframes drift-a {
+  from {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(14%, 10%, 0) scale(1.18);
+  }
+}
+@keyframes drift-b {
+  from {
+    transform: translate3d(6%, 4%, 0) scale(1.1);
+  }
+  to {
+    transform: translate3d(-16%, -12%, 0) scale(0.95);
+  }
+}
+
+/* Page-wide ambient light: soft radial falloff (no filter blur, so it stays cheap to animate). */
+@utility ambient-light-a {
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--primary) 17%, transparent), transparent);
+  animation: drift-a 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@utility ambient-light-b {
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--ember) 14%, transparent), transparent);
+  animation: drift-b 34s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@utility loader-ring {
+  border-radius: 9999px;
+  background: conic-gradient(from 0deg, transparent 0 50%, var(--primary) 100%);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), black calc(100% - 2px));
+  animation: orbit 1.3s linear infinite;
+}
+@utility google-button {
+  display: flex;
+  width: 100%;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 12px;
+  border: 1px solid var(--google-border);
+  border-radius: var(--radius-md);
+  background: var(--google-bg);
+  color: var(--google-text);
+  font-family: "Google Sans", var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  transition: opacity 0.2s;
+  &:hover {
+    opacity: 0.9;
+  }
+  &:disabled {
+    opacity: 0.6;
   }
 }
 

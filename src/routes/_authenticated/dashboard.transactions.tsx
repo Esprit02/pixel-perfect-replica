@@ -3,7 +3,7 @@ import { Receipt } from "lucide-react";
 import { EmptyState, PageIntro, Panel } from "@/components/dashboard/parts";
 import { btn } from "@/lib/ui-kit";
 
-export const Route = createFileRoute("/dashboard/transactions")({
+export const Route = createFileRoute("/_authenticated/dashboard/transactions")({
   component: Page,
 });
 

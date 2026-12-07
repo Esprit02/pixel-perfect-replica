@@ -1,9 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Globe, Mail, Menu, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import { Logo } from "@/components/brand/Logo";
+import { AmbientLights, Logo } from "@/components/brand/Logo";
+import { useSession } from "@/hooks/use-session";
 import { services, SUPPORT_EMAIL, WEBSITE } from "@/data/services";
 import { btn } from "@/lib/ui-kit";
+import { ThemeToggle } from "./ThemeToggle";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -16,69 +18,90 @@ const nav = [
 
 function Header() {
   const [open, setOpen] = useState(false);
+  const signedIn = Boolean(useSession().data);
+  const close = () => setOpen(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link to="/" aria-label="EspritAccess home" onClick={() => setOpen(false)}>
-          <Logo />
-        </Link>
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
-          {nav.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              activeOptions={{ exact: item.to === "/" }}
-              className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-              activeProps={{ className: "text-foreground" }}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="hidden items-center gap-2 lg:flex">
-          <Link to="/sign-in" className={btn("ghost", "sm")}>
-            Sign In
+    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-4">
+      <div className="mx-auto max-w-7xl rounded-2xl border border-border bg-background/70 shadow-card backdrop-blur-md transition-colors duration-300">
+        <div className="flex h-14 items-center justify-between gap-3 px-3 sm:h-16 sm:px-5">
+          <Link to="/" aria-label="EspritAccess home" onClick={close}>
+            <Logo />
           </Link>
-          <Link to="/get-started" className={btn("primary", "sm")}>
-            Get Started
-          </Link>
-        </div>
-        <button
-          type="button"
-          className={btn("ghost", "sm", "size-11 px-0 lg:hidden")}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
-      </div>
-      {open && (
-        <div className="animate-fade border-t border-border bg-background px-4 pt-2 pb-5 lg:hidden">
-          <nav className="flex flex-col" aria-label="Mobile">
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
             {nav.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
                 activeOptions={{ exact: item.to === "/" }}
-                onClick={() => setOpen(false)}
-                className="rounded-md px-2 py-3 text-base font-medium text-muted-foreground"
-                activeProps={{ className: "text-brand" }}
+                className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                activeProps={{ className: "text-foreground" }}
               >
                 {item.label}
               </Link>
             ))}
           </nav>
-          <div className="mt-3 grid grid-cols-2 gap-3">
-            <Link to="/sign-in" className={btn("outline")} onClick={() => setOpen(false)}>
-              Sign In
-            </Link>
-            <Link to="/get-started" className={btn("primary")} onClick={() => setOpen(false)}>
-              Get Started
-            </Link>
+          <div className="flex items-center gap-1 sm:gap-2">
+            <ThemeToggle />
+            <div className="hidden items-center gap-2 lg:flex">
+              {signedIn ? (
+                <Link to="/dashboard" className={btn("primary", "sm")}>
+                  Dashboard
+                </Link>
+              ) : (
+                <>
+                  <Link to="/auth" className={btn("ghost", "sm")}>
+                    Sign In
+                  </Link>
+                  <Link to="/auth" search={{ mode: "signup" }} className={btn("primary", "sm")}>
+                    Get Started
+                  </Link>
+                </>
+              )}
+            </div>
+            <button
+              type="button"
+              className={btn("ghost", "sm", "size-10 px-0 lg:hidden")}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            </button>
           </div>
         </div>
-      )}
+        {open && (
+          <div className="animate-fade border-t border-border px-4 pt-2 pb-5 lg:hidden">
+            <nav className="flex flex-col" aria-label="Mobile">
+              {nav.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  activeOptions={{ exact: item.to === "/" }}
+                  onClick={close}
+                  className="rounded-md px-2 py-3 text-base font-medium text-muted-foreground"
+                  activeProps={{ className: "text-brand" }}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+            {signedIn ? (
+              <Link to="/dashboard" className={btn("primary", "md", "mt-3 w-full")} onClick={close}>
+                Dashboard
+              </Link>
+            ) : (
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                <Link to="/auth" className={btn("outline")} onClick={close}>
+                  Sign In
+                </Link>
+                <Link to="/auth" search={{ mode: "signup" }} className={btn("primary")} onClick={close}>
+                  Get Started
+                </Link>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
     </header>
   );
 }
@@ -162,7 +185,8 @@ function Footer() {
 
 export function SiteLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex min-h-screen flex-col">
+      <AmbientLights />
       <Header />
       <main className="animate-fade flex-1">{children}</main>
       <Footer />
@@ -181,7 +205,7 @@ export function CtaBand() {
           <p className="mt-3 text-base text-muted-foreground sm:text-lg">
             Your next digital experience starts here.
           </p>
-          <Link to="/get-started" className={btn("primary", "lg", "mt-8")}>
+          <Link to="/auth" search={{ mode: "signup" }} className={btn("primary", "lg", "mt-8")}>
             Create Your Account
             <ArrowRight className="size-4" />
           </Link>

@@ -28,7 +28,7 @@ function Page() {
               key={plan.id}
               plan={plan}
               action={
-                <Link to="/get-started" className={btn(plan.popular ? "primary" : "outline", "md", "w-full")}>
+                <Link to="/auth" search={{ mode: "signup" }} className={btn(plan.popular ? "primary" : "outline", "md", "w-full")}>
                   Choose {plan.name}
                 </Link>
               }

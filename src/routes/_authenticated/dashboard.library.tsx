@@ -14,7 +14,7 @@ import { btn, field, formatNaira } from "@/lib/ui-kit";
 
 type SearchParams = { q?: string; category?: string };
 
-export const Route = createFileRoute("/dashboard/library")({
+export const Route = createFileRoute("/_authenticated/dashboard/library")({
   validateSearch: (search: Record<string, unknown>): SearchParams => ({
     ...(typeof search["q"] === "string" && search["q"] ? { q: search["q"] } : {}),
     ...(typeof search["category"] === "string" && search["category"] ? { category: search["category"] } : {}),

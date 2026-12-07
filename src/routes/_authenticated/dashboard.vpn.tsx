@@ -6,7 +6,7 @@ import { PlanCard } from "@/components/site/PlanCard";
 import { vpnCountries, vpnPlans } from "@/data/catalog";
 import { btn, field } from "@/lib/ui-kit";
 
-export const Route = createFileRoute("/dashboard/vpn")({
+export const Route = createFileRoute("/_authenticated/dashboard/vpn")({
   component: VpnPage,
 });
 
